@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THOT | Facultades</title>
+  <link rel="stylesheet" href="../Estilo/THOT - PaginaFacultad.css"><link rel="stylesheet" href="../Estilo/THOT - Comun.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="marca-uleam">
+    <img src="../Imagenes/logo_uleam_dorado.png" alt="Logo ULEAM">
+    <span>ULEAM</span>
+  </div>
+  <div class="marca-thot">
+    <span>THOT</span>
+    <img src="../Imagenes/logo_thot.png" alt="Logo THOT">
+  </div>
+</header>
+
+<div class="contenedor">
+
+<aside class="barra-lateral">
+  <div class="usuario"><div class="avatar">U</div><div><strong>Usuario</strong><small>Rol</small></div></div>
+  <nav class="navegacion">
+<a data-modulo="horarios" href="THOT - PaginaHorario.html"><span>▦</span>Horarios</a>
+<a data-modulo="materias" href="THOT - PaginaMateria.html"><span>▤</span>Materias</a>
+<a data-modulo="usuarios" href="THOT - PaginaUsuario.html"><span>♙</span>Usuarios</a>
+<a data-modulo="carreras" href="THOT - PaginaCarrera.html"><span>▣</span>Carreras</a>
+<a data-modulo="facultades" href="THOT - PaginaFacultad.html" class="activo"><span>▥</span>Facultades</a>
+<a data-modulo="espacios" href="THOT - PaginaEspacio.html"><span>⌂</span>Espacios</a>
+<a data-modulo="asignadas" href="THOT - PaginaAsignadas.html"><span>☷</span>Ver materias<br>asignadas</a>
+<a href="#" id="cerrar-sesion"><span>⎋</span>Cerrar sesión</a>
+</nav>
+</aside>
+
+  <main class="contenido">
+    <div class="titulo-pagina">
+      <span class="linea-dorada"></span>
+      <div><h1>Gestión de facultades</h1><p>Administra las facultades de la universidad</p></div>
+    </div>
+
+    <div class="columnas">
+      <section class="panel listado-panel">
+        <div class="cabecera-listado">
+          <div><label>REGISTROS ACADÉMICOS</label><h2>Lista de facultades</h2>
+          <p>Facultades registradas en el sistema</p></div>
+          <button class="btn-agregar solo-gestion" id="btn-nueva" type="button" title="Agregar facultad">+</button>
+        </div>
+        <div class="resumen-listado"><span>Facultades disponibles</span><strong id="contador">0 facultades</strong></div>
+        <ul class="lista-registros" id="lista-facultades"></ul>
+        <div class="lista-vacia" id="lista-vacia">
+          <strong>No hay facultades registradas</strong>
+          <small>Utiliza el botón + para agregar una facultad.</small>
+        </div>
+      </section>
+
+      <section class="panel formulario-panel solo-gestion">
+        <div class="cabecera">
+          <div><label>GESTIÓN ACADÉMICA</label><h2 id="titulo-formulario">Agregar facultad</h2>
+          <p id="descripcion-formulario">Completa la información de la facultad.</p></div>
+          <div class="icono-panel">✎</div>
+        </div>
+        <form id="form-facultad">
+          <div class="campo"><label for="nombre">Nombre de la facultad</label>
+            <input id="nombre" type="text" placeholder="Ej. Facultad de Ciencias Informáticas" required></div>
+          <div class="campo"><label for="codigo">Código de la facultad</label>
+            <input id="codigo" type="text" placeholder="Ej. FCI01" required></div>
+          <div class="acciones-formulario">
+            <button class="btn-principal" id="btn-guardar" type="submit">Guardar facultad</button>
+            <button class="btn-secundario" id="btn-cancelar" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <p class="nota-formulario">Los campos son obligatorios para registrar una facultad.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+
+<script src="thot-comun.js"></script>
+<script>
+(async () => {
+  try { await THOT.iniciar("facultades"); } catch (e) { return; }
+  const gest = THOT.puede("facultades", "gestionar");
+  const $ = id => document.getElementById(id);
+  const form = $("form-facultad"), lista = $("lista-facultades");
+  let codigoEditando = null, facultades = [];
+
+  async function cargar() {
+    try { facultades = await THOT.get("/api/facultades"); } catch (e) { THOT.error(e); }
+    actualizarLista();
+  }
+  function actualizarLista() {
+    lista.innerHTML = "";
+    facultades.forEach(f => {
+      const li = THOT.fila("registro", "registro-info", f.nombre, "Código: " + f.codigo, gest);
+      li.dataset.codigo = f.codigo;
+      lista.append(li);
+    });
+    $("contador").textContent = facultades.length + (facultades.length === 1 ? " facultad" : " facultades");
+    $("lista-vacia").hidden = facultades.length > 0;
+  }
+  function limpiarFormulario() {
+    form.reset(); codigoEditando = null;
+    $("titulo-formulario").textContent = "Agregar facultad";
+    $("descripcion-formulario").textContent = "Completa la información de la facultad.";
+    $("btn-guardar").textContent = "Guardar facultad";
+    $("btn-cancelar").hidden = true;
+  }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const cuerpo = { nombre: $("nombre").value.trim(), codigo: $("codigo").value.trim() };
+    try {
+      if (codigoEditando !== null) await THOT.put("/api/facultades/" + encodeURIComponent(codigoEditando), cuerpo);
+      else await THOT.post("/api/facultades", cuerpo);
+    } catch (err) { THOT.error(err); return; }
+    limpiarFormulario(); cargar();
+  });
+  lista.addEventListener("click", async e => {
+    const item = e.target.closest(".registro"); if (!item) return;
+    const codigo = item.dataset.codigo, f = facultades.find(x => x.codigo === codigo);
+    if (e.target.classList.contains("btn-editar")) {
+      codigoEditando = codigo;
+      $("nombre").value = f.nombre; $("codigo").value = f.codigo;
+      $("titulo-formulario").textContent = "Editar facultad";
+      $("descripcion-formulario").textContent = "Modifica los datos de la facultad seleccionada.";
+      $("btn-guardar").textContent = "Guardar cambios";
+      $("btn-cancelar").hidden = false;
+    }
+    if (e.target.classList.contains("btn-eliminar") && confirm("¿Eliminar la facultad " + f.nombre + "?")) {
+      try { await THOT.del("/api/facultades/" + encodeURIComponent(codigo)); } catch (err) { THOT.error(err); return; }
+      if (codigoEditando === codigo) limpiarFormulario();
+      cargar();
+    }
+  });
+  $("btn-nueva").addEventListener("click", () => { limpiarFormulario(); $("nombre").focus(); });
+  $("btn-cancelar").addEventListener("click", limpiarFormulario);
+  cargar();
+})();
+</script>
+</body>
+</html>
