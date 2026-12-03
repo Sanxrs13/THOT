@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THOT | Carreras</title>
+  <link rel="stylesheet" href="../Estilo/THOT - PaginaCarrera.css"><link rel="stylesheet" href="../Estilo/THOT - Comun.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="marca-uleam">
+    <img src="../Imagenes/logo_uleam_dorado.png" alt="Logo ULEAM">
+    <span>ULEAM</span>
+  </div>
+  <div class="marca-thot">
+    <span>THOT</span>
+    <img src="../Imagenes/logo_thot.png" alt="Logo THOT">
+  </div>
+</header>
+
+<div class="contenedor">
+
+<aside class="barra-lateral">
+  <div class="usuario"><div class="avatar">U</div><div><strong>Usuario</strong><small>Rol</small></div></div>
+  <nav class="navegacion">
+<a data-modulo="horarios" href="THOT - PaginaHorario.html"><span>▦</span>Horarios</a>
+<a data-modulo="materias" href="THOT - PaginaMateria.html"><span>▤</span>Materias</a>
+<a data-modulo="usuarios" href="THOT - PaginaUsuario.html"><span>♙</span>Usuarios</a>
+<a data-modulo="carreras" href="THOT - PaginaCarrera.html" class="activo"><span>▣</span>Carreras</a>
+<a data-modulo="facultades" href="THOT - PaginaFacultad.html"><span>▥</span>Facultades</a>
+<a data-modulo="espacios" href="THOT - PaginaEspacio.html"><span>⌂</span>Espacios</a>
+<a data-modulo="asignadas" href="THOT - PaginaAsignadas.html"><span>☷</span>Ver materias<br>asignadas</a>
+<a href="#" id="cerrar-sesion"><span>⎋</span>Cerrar sesión</a>
+</nav>
+</aside>
+
+  <main class="contenido">
+    <div class="titulo-pagina">
+      <span class="linea-dorada"></span>
+      <div><h1>Gestión de carreras</h1><p>Administra las carreras y asígnalas a una facultad</p></div>
+    </div>
+
+    <div class="columnas">
+      <section class="panel listado-panel">
+        <div class="cabecera-listado">
+          <div><label>REGISTROS ACADÉMICOS</label><h2>Lista de carreras</h2>
+          <p>Carreras registradas en el sistema</p></div>
+          <button class="btn-agregar solo-gestion" id="btn-nueva" type="button" title="Agregar carrera">+</button>
+        </div>
+        <div class="resumen-listado"><span>Carreras disponibles</span><strong id="contador">0 carreras</strong></div>
+        <ul class="lista-registros" id="lista-carreras"></ul>
+        <div class="lista-vacia" id="lista-vacia">
+          <strong>No hay carreras registradas</strong>
+          <small>Utiliza el botón + para agregar una carrera.</small>
+        </div>
+      </section>
+
+      <section class="panel formulario-panel solo-gestion">
+        <div class="cabecera">
+          <div><label>GESTIÓN ACADÉMICA</label><h2 id="titulo-formulario">Agregar carrera</h2>
+          <p id="descripcion-formulario">Completa la información de la carrera.</p></div>
+          <div class="icono-panel">✎</div>
+        </div>
+        <form id="form-carrera">
+          <div class="campo"><label for="nombre">Nombre de la carrera</label>
+            <input id="nombre" type="text" placeholder="Ej. Ingeniería en Software" required></div>
+          <div class="campo"><label for="codigo">Código de la carrera</label>
+            <input id="codigo" type="text" placeholder="Ej. ISW01" required></div>
+          <div class="campo"><label for="facultad">Facultad a la que pertenece</label>
+            <select id="facultad" required><option value="">Seleccione una facultad</option></select>
+            <small class="ayuda-select" id="ayuda-facultad">Las facultades registradas aparecerán en esta lista.</small>
+          </div>
+          <div class="acciones-formulario">
+            <button class="btn-principal" id="btn-guardar" type="submit">Guardar carrera</button>
+            <button class="btn-secundario" id="btn-cancelar" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <p class="nota-formulario">Selecciona una facultad previamente registrada en THOT.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+
+<script src="thot-comun.js"></script>
+<script>
+(async () => {
+  try { await THOT.iniciar("carreras"); } catch (e) { return; }
+  const gest = THOT.puede("carreras", "gestionar");
+  const $ = id => document.getElementById(id);
+  const form = $("form-carrera"), lista = $("lista-carreras"), selector = $("facultad");
+  let codigoEditando = null, carreras = [], facultades = [];
+
+  async function cargar() {
+    try {
+      [facultades, carreras] = await Promise.all([THOT.get("/api/facultades"), THOT.get("/api/carreras")]);
+    } catch (e) { THOT.error(e); }
+    cargarFacultades(selector.value); actualizarLista();
+  }
+  function cargarFacultades(sel = "") {
+    THOT.llenarSelect(selector, facultades, f => f.codigo, f => f.nombre, "Seleccione una facultad", sel);
+    $("ayuda-facultad").textContent = facultades.length
+      ? "Selecciona la facultad donde estará registrada esta carrera."
+      : "Todavía no hay facultades. Registra una en la página Facultades.";
+  }
+  function actualizarLista() {
+    lista.innerHTML = "";
+    carreras.forEach(c => {
+      const li = THOT.fila("registro", "registro-info", c.nombre, c.codigo + " · " + c.facultadNombre, gest);
+      li.dataset.codigo = c.codigo;
+      lista.append(li);
+    });
+    $("contador").textContent = carreras.length + (carreras.length === 1 ? " carrera" : " carreras");
+    $("lista-vacia").hidden = carreras.length > 0;
+  }
+  function limpiarFormulario() {
+    form.reset(); codigoEditando = null; cargarFacultades();
+    $("titulo-formulario").textContent = "Agregar carrera";
+    $("descripcion-formulario").textContent = "Completa la información de la carrera.";
+    $("btn-guardar").textContent = "Guardar carrera";
+    $("btn-cancelar").hidden = true;
+  }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!selector.value) { alert("Primero registra una facultad y selecciónala."); return; }
+    const cuerpo = { nombre: $("nombre").value.trim(), codigo: $("codigo").value.trim(), facultadCodigo: selector.value };
+    try {
+      if (codigoEditando !== null) await THOT.put("/api/carreras/" + encodeURIComponent(codigoEditando), cuerpo);
+      else await THOT.post("/api/carreras", cuerpo);
+    } catch (err) { THOT.error(err); return; }
+    limpiarFormulario(); cargar();
+  });
+  lista.addEventListener("click", async e => {
+    const item = e.target.closest(".registro"); if (!item) return;
+    const codigo = item.dataset.codigo, c = carreras.find(x => x.codigo === codigo);
+    if (e.target.classList.contains("btn-editar")) {
+      codigoEditando = codigo;
+      $("nombre").value = c.nombre; $("codigo").value = c.codigo; cargarFacultades(c.facultadCodigo);
+      $("titulo-formulario").textContent = "Editar carrera";
+      $("descripcion-formulario").textContent = "Modifica los datos de la carrera seleccionada.";
+      $("btn-guardar").textContent = "Guardar cambios";
+      $("btn-cancelar").hidden = false;
+    }
+    if (e.target.classList.contains("btn-eliminar") && confirm("¿Eliminar la carrera " + c.nombre + "?")) {
+      try { await THOT.del("/api/carreras/" + encodeURIComponent(codigo)); } catch (err) { THOT.error(err); return; }
+      if (codigoEditando === codigo) limpiarFormulario();
+      cargar();
+    }
+  });
+  $("btn-nueva").addEventListener("click", () => { limpiarFormulario(); $("nombre").focus(); });
+  $("btn-cancelar").addEventListener("click", limpiarFormulario);
+  cargar();
+})();
+</script>
+</body>
+</html>
