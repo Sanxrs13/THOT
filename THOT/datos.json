@@ -1,0 +1,1653 @@
+{
+  "facultades": [
+    {
+      "nombre": "Ciencias de la Salud",
+      "codigo": "FCS"
+    },
+    {
+      "nombre": "Ingenieria, Industria y Arquitectura",
+      "codigo": "FIIA"
+    },
+    {
+      "nombre": "Ciencias de la Vida y Tecnologia",
+      "codigo": "FCVT"
+    },
+    {
+      "nombre": "Educacion, Turismo, Artes y Humanidades",
+      "codigo": "FETAH"
+    },
+    {
+      "nombre": "Ciencias Administrativas, Contables y Comercio",
+      "codigo": "FCACC"
+    },
+    {
+      "nombre": "Ciencias Sociales, Derecho y Bienestar",
+      "codigo": "FCSDB"
+    }
+  ],
+  "carreras": [
+    {
+      "nombre": "Software",
+      "codigo": "FCVT-01",
+      "facultad": "FCVT",
+      "edificio": "B16"
+    },
+    {
+      "nombre": "Tecnologias de la Informacion",
+      "codigo": "FCVT-02",
+      "facultad": "FCVT",
+      "edificio": "B16"
+    },
+    {
+      "nombre": "Ingenieria Civil",
+      "codigo": "FIIA-01",
+      "facultad": "FIIA",
+      "edificio": "B08"
+    }
+  ],
+  "usuarios": [
+    {
+      "tipo": "Administrador",
+      "cedula": "1300000001",
+      "nombre": "Administrador THOT",
+      "facultad": null,
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "DirectorFacultad",
+      "cedula": "1300000002",
+      "nombre": "Orly Director",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Coordinador",
+      "cedula": "1300000003",
+      "nombre": "Carlos Presidente",
+      "facultad": "FCVT",
+      "carrera": "FCVT-01",
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000004",
+      "nombre": "Luis Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000006",
+      "nombre": "Marta Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000009",
+      "nombre": "juan Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000007",
+      "nombre": "Pedro Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000008",
+      "nombre": "Rosa Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Estudiante",
+      "cedula": "1300000005",
+      "nombre": "Ana Estudiante",
+      "facultad": "FCVT",
+      "carrera": "FCVT-01",
+      "nivel": "Tercero",
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Estudiante",
+      "cedula": "1316065042",
+      "nombre": "Anthony",
+      "facultad": "FCVT",
+      "carrera": "FCVT-01",
+      "nivel": "Tercero",
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000009",
+      "nombre": "pedro Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000013",
+      "nombre": "teobaldo Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000012",
+      "nombre": "karen Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000011",
+      "nombre": "kiara Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    },
+    {
+      "tipo": "Docente",
+      "cedula": "1300000010",
+      "nombre": "rocio Docente",
+      "facultad": "FCVT",
+      "carrera": null,
+      "nivel": null,
+      "contrasena": "Thot2026"
+    }
+  ],
+  "espacios": [
+    {
+      "tipo": "Aula",
+      "codigo_edificio": "B16",
+      "capacidad": 35,
+      "codigo_aula": 101
+    },
+    {
+      "tipo": "Aula",
+      "codigo_edificio": "B16",
+      "capacidad": 40,
+      "codigo_aula": 102
+    },
+    {
+      "tipo": "Laboratorio",
+      "codigo_edificio": "B16",
+      "capacidad": 40,
+      "codigo_aula": 201,
+      "numero_maquinas": 25
+    },
+    {
+      "tipo": "Aula",
+      "codigo_edificio": "B08",
+      "capacidad": 40,
+      "codigo_aula": 101
+    },
+    {
+      "tipo": "Aula",
+      "codigo_edificio": "B16",
+      "capacidad": 40,
+      "codigo_aula": 105
+    }
+  ],
+  "materias": [
+    {
+      "nombre": "Programación Estructurada",
+      "codigo": "SOF - 06",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": true,
+      "nivel": "Segundo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Matemática Discreta",
+      "codigo": "SOF-07",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Segundo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Comunicacion Oral y Escrita",
+      "codigo": "COM-101",
+      "creditos": 2,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Primero",
+      "horas_semana": 2
+    },
+    {
+      "nombre": "Bases de Datos",
+      "codigo": "BDD-102",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": true,
+      "nivel": "Tercero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Redes de Computadoras",
+      "codigo": "RED-103",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Tercero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Ingeniería de Requisitos",
+      "codigo": "SOF-08",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Segundo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Sistemas Operativos",
+      "codigo": "SOF-09",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": true,
+      "nivel": "Segundo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Administración Empresarial",
+      "codigo": "SOF-10",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Segundo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Algoritmos y Lógica de Programación",
+      "codigo": "SOF-01",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": true,
+      "nivel": "Primero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Álgebra Lineal",
+      "codigo": "SOF-02",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Primero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Fundamentos de la Ingeniería de Software",
+      "codigo": "SOF-03",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Primero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Arquitectura del Computador",
+      "codigo": "SOF-04",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Primero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Cátedra Alfaro",
+      "codigo": "IS-115",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Primero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Modelado Orientado a Objetos",
+      "codigo": "IS-301",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Tercero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Programación Orientada a Objetos",
+      "codigo": "IS-303",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Tercero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Estructura de Datos",
+      "codigo": "IS-304",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Tercero",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Perspectiva de la Inteligencia Artificial",
+      "codigo": "IS-401",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Cuarto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Administración de Servidores",
+      "codigo": "IS-402",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Cuarto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Aplicaciones para el Cliente Web",
+      "codigo": "IS-403",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Cuarto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Administración de Bases de Datos Distribuidas",
+      "codigo": "IS-404",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Cuarto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Estadística para Ingeniería",
+      "codigo": "IS-405",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Cuarto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Arquitectura del Software",
+      "codigo": "IS-501",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Quinto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Interfaz Humano-Computador",
+      "codigo": "IS-502",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Quinto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Aplicación para el Servidor Web",
+      "codigo": "IS-503",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Quinto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Minería de Datos",
+      "codigo": "IS-504",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Quinto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Modelado Ágil de Software",
+      "codigo": "IS-505",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Quinto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Usabilidad y Accesibilidad",
+      "codigo": "IS-601",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Sexto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Ciclos de Desarrollo de Software Seguro",
+      "codigo": "IS-602",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Sexto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Aplicaciones Móviles Nativas",
+      "codigo": "IS-603",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Sexto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Visualización de Datos",
+      "codigo": "IS-604",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Sexto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Metodología de Investigación",
+      "codigo": "IS-605",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Sexto",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Diseño Centrado en el Usuario",
+      "codigo": "IS-701",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Séptimo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Auditoría de Software",
+      "codigo": "IS-702",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Séptimo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Aplicaciones Móviles Híbridas",
+      "codigo": "IS-703",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Séptimo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Analítica de Negocios",
+      "codigo": "IS-704",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Séptimo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Diseño del Trabajo de Integración Curricular",
+      "codigo": "IS-705",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Séptimo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Gestión de Proyectos de Software",
+      "codigo": "IS-801",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Octavo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Hacking Ético",
+      "codigo": "IS-802",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Octavo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Integración e Implementación de Software",
+      "codigo": "IS-803",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Octavo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Calidad de Software",
+      "codigo": "IS-804",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Octavo",
+      "horas_semana": 4
+    },
+    {
+      "nombre": "Desarrollo del Trabajo de Integración Curricular",
+      "codigo": "IS-805",
+      "creditos": 3,
+      "carrera": "FCVT-01",
+      "usar_lab": false,
+      "nivel": "Octavo",
+      "horas_semana": 4
+    }
+  ],
+  "cursos": [
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "A",
+      "semestre": "Segundo",
+      "periodo": "2026-1"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "B",
+      "semestre": "Segundo",
+      "periodo": "2026-1"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "C",
+      "semestre": "Segundo",
+      "periodo": "2026-1"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "A",
+      "semestre": "Primero",
+      "periodo": "2026-1"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "B",
+      "semestre": "Primero",
+      "periodo": "2026-1"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "C",
+      "semestre": "Primero",
+      "periodo": "2026-1"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "A",
+      "semestre": "Tercero",
+      "periodo": "2026-2"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "B",
+      "semestre": "Tercero",
+      "periodo": "2026-2"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "C",
+      "semestre": "Tercero",
+      "periodo": "2026-2"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "A",
+      "semestre": "Segundo",
+      "periodo": "2026-2"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "B",
+      "semestre": "Segundo",
+      "periodo": "2026-2"
+    },
+    {
+      "carrera": "FCVT-01",
+      "paralelo": "C",
+      "semestre": "Segundo",
+      "periodo": "2026-2"
+    }
+  ],
+  "horarios": [
+    {
+      "periodo": "2026-1",
+      "dia": "Lunes",
+      "hora_inicio": 7,
+      "hora_fin": 10
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Jueves",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Viernes",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Jueves",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Viernes",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Lunes",
+      "hora_inicio": 10,
+      "hora_fin": 12
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 10,
+      "hora_fin": 12
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 13,
+      "hora_fin": 15
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Jueves",
+      "hora_inicio": 13,
+      "hora_fin": 15
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Viernes",
+      "hora_inicio": 13,
+      "hora_fin": 15
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 15,
+      "hora_fin": 17
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Viernes",
+      "hora_inicio": 15,
+      "hora_fin": 17
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 16,
+      "hora_fin": 18
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Lunes",
+      "hora_inicio": 16,
+      "hora_fin": 19
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Jueves",
+      "hora_inicio": 15,
+      "hora_fin": 18
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 18,
+      "hora_fin": 20
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 13,
+      "hora_fin": 15
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Jueves",
+      "hora_inicio": 18,
+      "hora_fin": 20
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 17,
+      "hora_fin": 19
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 9,
+      "hora_fin": 12
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Lunes",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Lunes",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Viernes",
+      "hora_inicio": 9,
+      "hora_fin": 12
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Lunes",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Martes",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Miércoles",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Jueves",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Lunes",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Martes",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Lunes",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Martes",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Miércoles",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Jueves",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Miércoles",
+      "hora_inicio": 7,
+      "hora_fin": 10
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Jueves",
+      "hora_inicio": 9,
+      "hora_fin": 12
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Viernes",
+      "hora_inicio": 7,
+      "hora_fin": 9
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Viernes",
+      "hora_inicio": 9,
+      "hora_fin": 11
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Miércoles",
+      "hora_inicio": 10,
+      "hora_fin": 12
+    },
+    {
+      "periodo": "2026-2",
+      "dia": "Jueves",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 7,
+      "hora_fin": 10
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Lunes",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 9,
+      "hora_fin": 12
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Jueves",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Lunes",
+      "hora_inicio": 10,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Viernes",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Martes",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    },
+    {
+      "periodo": "2026-1",
+      "dia": "Miércoles",
+      "hora_inicio": 11,
+      "hora_fin": 13
+    }
+  ],
+  "asignaciones": [
+    {
+      "id": "e4a2f002",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 2,
+      "horario": 15,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "13c6f3d8",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 2,
+      "horario": 12,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "e01e8696",
+      "docente": "1300000004",
+      "materia": "SOF - 06",
+      "curso": 2,
+      "horario": 16,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "5bf3d331",
+      "docente": "1300000004",
+      "materia": "SOF - 06",
+      "curso": 2,
+      "horario": 17,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "83ba4a8e",
+      "docente": "1300000007",
+      "materia": "SOF-10",
+      "curso": 2,
+      "horario": 11,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "8d355bc0",
+      "docente": "1300000007",
+      "materia": "SOF-10",
+      "curso": 2,
+      "horario": 9,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "6ff05ea9",
+      "docente": "1300000006",
+      "materia": "SOF-07",
+      "curso": 2,
+      "horario": 18,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "743dedec",
+      "docente": "1300000006",
+      "materia": "SOF-07",
+      "curso": 2,
+      "horario": 13,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "00f08f2a",
+      "docente": "1300000008",
+      "materia": "SOF-09",
+      "curso": 2,
+      "horario": 19,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "80a763c5",
+      "docente": "1300000008",
+      "materia": "SOF-09",
+      "curso": 2,
+      "horario": 20,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "02870531",
+      "docente": "1300000004",
+      "materia": "SOF-01",
+      "curso": 3,
+      "horario": 21,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "8510678e",
+      "docente": "1300000004",
+      "materia": "SOF-01",
+      "curso": 3,
+      "horario": 5,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "f45fa78d",
+      "docente": "1300000007",
+      "materia": "SOF-02",
+      "curso": 3,
+      "horario": 22,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "40a6899b",
+      "docente": "1300000007",
+      "materia": "SOF-02",
+      "curso": 3,
+      "horario": 23,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "371da434",
+      "docente": "1300000006",
+      "materia": "SOF-04",
+      "curso": 3,
+      "horario": 3,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "c53cb080",
+      "docente": "1300000006",
+      "materia": "SOF-04",
+      "curso": 3,
+      "horario": 24,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "b45d75c7",
+      "docente": "1300000008",
+      "materia": "SOF-03",
+      "curso": 3,
+      "horario": 25,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "b43ec79d",
+      "docente": "1300000008",
+      "materia": "SOF-03",
+      "curso": 3,
+      "horario": 2,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "8ceeee19",
+      "docente": "1300000004",
+      "materia": "COM-101",
+      "curso": 3,
+      "horario": 6,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "fb3e8040",
+      "docente": "1300000007",
+      "materia": "SOF-01",
+      "curso": 4,
+      "horario": 26,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "46bba26a",
+      "docente": "1300000007",
+      "materia": "SOF-01",
+      "curso": 4,
+      "horario": 1,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "049970f6",
+      "docente": "1300000006",
+      "materia": "SOF-02",
+      "curso": 4,
+      "horario": 22,
+      "espacio": "B16-105"
+    },
+    {
+      "id": "de451a47",
+      "docente": "1300000006",
+      "materia": "SOF-02",
+      "curso": 4,
+      "horario": 8,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "c0071388",
+      "docente": "1300000004",
+      "materia": "SOF-04",
+      "curso": 4,
+      "horario": 2,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "b3b18457",
+      "docente": "1300000004",
+      "materia": "SOF-04",
+      "curso": 4,
+      "horario": 7,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "9c2111e0",
+      "docente": "1300000008",
+      "materia": "SOF-03",
+      "curso": 4,
+      "horario": 4,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "305a3475",
+      "docente": "1300000008",
+      "materia": "SOF-03",
+      "curso": 4,
+      "horario": 23,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "166b6c77",
+      "docente": "1300000006",
+      "materia": "COM-101",
+      "curso": 4,
+      "horario": 5,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "b08c9733",
+      "docente": "1300000007",
+      "materia": "SOF-01",
+      "curso": 5,
+      "horario": 12,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "a395a6ef",
+      "docente": "1300000004",
+      "materia": "SOF-02",
+      "curso": 5,
+      "horario": 14,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "1bc36e4a",
+      "docente": "1300000004",
+      "materia": "SOF-02",
+      "curso": 5,
+      "horario": 19,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "17db8576",
+      "docente": "1300000008",
+      "materia": "SOF-04",
+      "curso": 5,
+      "horario": 11,
+      "espacio": "B16-105"
+    },
+    {
+      "id": "d864fb1c",
+      "docente": "1300000008",
+      "materia": "SOF-04",
+      "curso": 5,
+      "horario": 18,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "7d4fef94",
+      "docente": "1300000006",
+      "materia": "SOF-03",
+      "curso": 5,
+      "horario": 10,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "ab24f0fd",
+      "docente": "1300000004",
+      "materia": "COM-101",
+      "curso": 5,
+      "horario": 13,
+      "espacio": "B16-105"
+    },
+    {
+      "id": "fa554e72",
+      "docente": "1300000007",
+      "materia": "BDD-102",
+      "curso": 6,
+      "horario": 27,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "ee2bc236",
+      "docente": "1300000007",
+      "materia": "BDD-102",
+      "curso": 6,
+      "horario": 28,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "c9e481b3",
+      "docente": "1300000006",
+      "materia": "RED-103",
+      "curso": 6,
+      "horario": 29,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "95750599",
+      "docente": "1300000006",
+      "materia": "RED-103",
+      "curso": 6,
+      "horario": 30,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "bc40cb28",
+      "docente": "1300000008",
+      "materia": "BDD-102",
+      "curso": 7,
+      "horario": 31,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "0295badf",
+      "docente": "1300000008",
+      "materia": "BDD-102",
+      "curso": 7,
+      "horario": 32,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "5ca6cfc8",
+      "docente": "1300000007",
+      "materia": "RED-103",
+      "curso": 7,
+      "horario": 29,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "3e4d71b3",
+      "docente": "1300000007",
+      "materia": "RED-103",
+      "curso": 7,
+      "horario": 30,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "97bd5f5b",
+      "docente": "1300000004",
+      "materia": "BDD-102",
+      "curso": 8,
+      "horario": 33,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "1e24efa9",
+      "docente": "1300000004",
+      "materia": "BDD-102",
+      "curso": 8,
+      "horario": 34,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "435bd21e",
+      "docente": "1300000006",
+      "materia": "RED-103",
+      "curso": 8,
+      "horario": 35,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "66454d93",
+      "docente": "1300000006",
+      "materia": "RED-103",
+      "curso": 8,
+      "horario": 36,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "2ff5c001",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 9,
+      "horario": 37,
+      "espacio": "B16-105"
+    },
+    {
+      "id": "e7dcb958",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 9,
+      "horario": 27,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "d8cc4235",
+      "docente": "1300000007",
+      "materia": "SOF - 06",
+      "curso": 9,
+      "horario": 38,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "41d993a0",
+      "docente": "1300000007",
+      "materia": "SOF - 06",
+      "curso": 9,
+      "horario": 39,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "b5b20152",
+      "docente": "1300000004",
+      "materia": "SOF-10",
+      "curso": 9,
+      "horario": 28,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "888ea455",
+      "docente": "1300000004",
+      "materia": "SOF-10",
+      "curso": 9,
+      "horario": 31,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "e995b02e",
+      "docente": "1300000006",
+      "materia": "SOF-07",
+      "curso": 9,
+      "horario": 32,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "d6146478",
+      "docente": "1300000006",
+      "materia": "SOF-07",
+      "curso": 9,
+      "horario": 40,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "b0539c6d",
+      "docente": "1300000008",
+      "materia": "SOF-09",
+      "curso": 9,
+      "horario": 41,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "0213a349",
+      "docente": "1300000008",
+      "materia": "SOF-09",
+      "curso": 9,
+      "horario": 30,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "f11ac94d",
+      "docente": "1300000004",
+      "materia": "SOF-08",
+      "curso": 10,
+      "horario": 37,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "8a657d08",
+      "docente": "1300000004",
+      "materia": "SOF-08",
+      "curso": 10,
+      "horario": 27,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "c37257a0",
+      "docente": "1300000007",
+      "materia": "SOF-10",
+      "curso": 10,
+      "horario": 32,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "a1cd57d0",
+      "docente": "1300000007",
+      "materia": "SOF-10",
+      "curso": 10,
+      "horario": 40,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "cd1e1e20",
+      "docente": "1300000006",
+      "materia": "SOF-07",
+      "curso": 10,
+      "horario": 42,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "5d234f9b",
+      "docente": "1300000006",
+      "materia": "SOF-07",
+      "curso": 10,
+      "horario": 31,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "df94f52b",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 11,
+      "horario": 38,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "59878c9c",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 11,
+      "horario": 33,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "cd74ef59",
+      "docente": "1300000007",
+      "materia": "SOF-10",
+      "curso": 11,
+      "horario": 34,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "fafc2ac9",
+      "docente": "1300000007",
+      "materia": "SOF-10",
+      "curso": 11,
+      "horario": 35,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "b5b32dde",
+      "docente": "1300000004",
+      "materia": "SOF-07",
+      "curso": 11,
+      "horario": 39,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "a893d892",
+      "docente": "1300000004",
+      "materia": "SOF-07",
+      "curso": 11,
+      "horario": 32,
+      "espacio": "B16-105"
+    },
+    {
+      "id": "9dcb7793",
+      "docente": "1300000006",
+      "materia": "SOF-08",
+      "curso": 0,
+      "horario": 43,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "756d7289",
+      "docente": "1300000006",
+      "materia": "SOF-08",
+      "curso": 0,
+      "horario": 44,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "3733268d",
+      "docente": "1300000007",
+      "materia": "SOF - 06",
+      "curso": 0,
+      "horario": 45,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "454590a0",
+      "docente": "1300000007",
+      "materia": "SOF - 06",
+      "curso": 0,
+      "horario": 2,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "ab8e4f7b",
+      "docente": "1300000006",
+      "materia": "SOF-10",
+      "curso": 0,
+      "horario": 6,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "30528c40",
+      "docente": "1300000006",
+      "materia": "SOF-10",
+      "curso": 0,
+      "horario": 46,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "184cedd0",
+      "docente": "1300000004",
+      "materia": "SOF-07",
+      "curso": 0,
+      "horario": 22,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "e52513ec",
+      "docente": "1300000004",
+      "materia": "SOF-07",
+      "curso": 0,
+      "horario": 3,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "abd8f980",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 1,
+      "horario": 0,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "c3a43dc9",
+      "docente": "1300000008",
+      "materia": "SOF-08",
+      "curso": 1,
+      "horario": 1,
+      "espacio": "B16-102"
+    },
+    {
+      "id": "ca01a760",
+      "docente": "1300000007",
+      "materia": "SOF - 06",
+      "curso": 1,
+      "horario": 47,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "62f4dc0e",
+      "docente": "1300000007",
+      "materia": "SOF - 06",
+      "curso": 1,
+      "horario": 46,
+      "espacio": "B16-201"
+    },
+    {
+      "id": "9f9441b8",
+      "docente": "1300000006",
+      "materia": "SOF-10",
+      "curso": 1,
+      "horario": 23,
+      "espacio": "B16-105"
+    },
+    {
+      "id": "96ed9b61",
+      "docente": "1300000006",
+      "materia": "SOF-10",
+      "curso": 1,
+      "horario": 48,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "7255e651",
+      "docente": "1300000008",
+      "materia": "SOF-07",
+      "curso": 1,
+      "horario": 49,
+      "espacio": "B16-101"
+    },
+    {
+      "id": "85b9dfa9",
+      "docente": "1300000008",
+      "materia": "SOF-07",
+      "curso": 1,
+      "horario": 50,
+      "espacio": "B16-101"
+    }
+  ]
+}
