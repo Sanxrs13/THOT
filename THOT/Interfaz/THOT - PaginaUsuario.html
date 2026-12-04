@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THOT | Usuarios</title>
+  <link rel="stylesheet" href="../Estilo/THOT - PaginaUsuario.css"><link rel="stylesheet" href="../Estilo/THOT - Comun.css">
+</head>
+<body>
+<header class="encabezado">
+  <div class="marca-uleam"><img src="../Imagenes/logo_uleam_dorado.png" alt="Logo ULEAM"><span>ULEAM</span></div>
+  <div class="marca-thot"><span>THOT</span><img src="../Imagenes/logo_thot.png" alt="Logo THOT"></div>
+</header>
+<div class="contenedor">
+  <aside class="barra-lateral">
+    <div class="usuario"><div class="avatar">U</div><div><strong>Usuario</strong><small>Rol</small></div></div>
+    <nav class="navegacion">
+<a data-modulo="horarios" href="THOT - PaginaHorario.html"><span>▦</span>Horarios</a>
+<a data-modulo="materias" href="THOT - PaginaMateria.html"><span>▤</span>Materias</a>
+<a data-modulo="usuarios" href="THOT - PaginaUsuario.html" class="activo"><span>♙</span>Usuarios</a>
+<a data-modulo="carreras" href="THOT - PaginaCarrera.html"><span>▣</span>Carreras</a>
+<a data-modulo="facultades" href="THOT - PaginaFacultad.html"><span>▥</span>Facultades</a>
+<a data-modulo="espacios" href="THOT - PaginaEspacio.html"><span>⌂</span>Espacios</a>
+<a data-modulo="asignadas" href="THOT - PaginaAsignadas.html"><span>☷</span>Ver materias<br>asignadas</a>
+<a href="#" id="cerrar-sesion"><span>⎋</span>Cerrar sesión</a>
+</nav>
+  </aside>
+  <main class="contenido">
+    <div class="titulo-pagina"><span class="linea-dorada"></span><div><h1>Gestión de usuarios</h1><p>Registra y administra los usuarios del sistema THOT</p></div></div>
+    <div class="columnas">
+      <section class="panel listado-panel">
+        <div class="cabecera-listado"><div><label>REGISTROS DEL SISTEMA</label><h2>Lista de usuarios</h2><p>Usuarios registrados en THOT</p></div>
+          <button class="btn-agregar solo-gestion" id="btn-nuevo" type="button" title="Agregar usuario">+</button></div>
+        <div class="filtros-lista">
+          <input id="buscar" type="search" placeholder="Buscar por nombre o cédula" aria-label="Buscar">
+          <select id="filtro-rol" aria-label="Filtrar por rol"><option value="">Todos los roles</option>
+            <option value="Administrador">Administrador</option><option value="DirectorFacultad">Director de facultad</option>
+            <option value="Coordinador">Coordinador de carrera</option>
+            <option value="Docente">Docente</option><option value="Estudiante">Estudiante</option></select>
+          <select id="filtro-facultad" aria-label="Filtrar por facultad"><option value="">Todas las facultades</option></select>
+          <select id="filtro-carrera" aria-label="Filtrar por carrera" disabled><option value="">Todas las carreras</option></select>
+        </div>
+        <div class="resumen-listado"><span id="texto-contador">Usuarios disponibles</span><strong id="contador">0 usuarios</strong></div>
+        <ul class="lista-registros" id="lista-usuarios"></ul>
+        <div class="lista-vacia" id="lista-vacia"><strong>No hay usuarios registrados</strong><small>Utiliza el botón + para agregar un usuario.</small></div>
+      </section>
+      <section class="panel formulario-panel solo-gestion">
+        <div class="cabecera"><div><label>GESTIÓN DE USUARIOS</label><h2 id="titulo-formulario">Agregar usuario</h2><p id="descripcion-formulario">Completa la información del usuario.</p></div><div class="icono-panel">✎</div></div>
+        <form id="form-usuario">
+          <div class="campo"><label for="nombre">Nombres y apellidos</label><input id="nombre" type="text" placeholder="Ej. Juan Pérez López" required></div>
+          <div class="campo"><label for="cedula">Cédula</label><input id="cedula" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Ingrese los 10 dígitos" required></div>
+          <div class="campo"><label for="correo">Correo institucional</label><input id="correo" type="text" readonly placeholder="Se genera automáticamente con la cédula"></div>
+          <div class="campo"><label for="rol">Rol</label><select id="rol" required><option value="">Seleccione un rol</option><option value="Administrador">Administrador</option><option value="DirectorFacultad">Director de facultad</option><option value="Coordinador">Coordinador de carrera</option><option value="Docente">Docente</option><option value="Estudiante">Estudiante</option></select><small class="ayuda-select" id="ayuda-rol">Según el rol se piden más datos.</small></div>
+          <div class="campo" id="campo-facultad" hidden><label for="facultad">Facultad</label><select id="facultad"><option value="">Seleccione una facultad</option></select></div>
+          <div class="campo" id="campo-carrera" hidden><label for="carrera">Carrera</label><select id="carrera" disabled><option value="">Primero seleccione una facultad</option></select></div>
+          <div class="campo" id="campo-nivel" hidden><label for="nivel">Nivel</label><select id="nivel"><option value="">Seleccione un nivel</option><option>Primero</option><option>Segundo</option><option>Tercero</option><option>Cuarto</option><option>Quinto</option><option>Sexto</option><option>Séptimo</option><option>Octavo</option><option>Noveno</option><option>Décimo</option></select></div>
+          <div class="campo"><label for="contrasena">Contraseña</label><input id="contrasena" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required></div>
+<div class="acciones-formulario"><button class="btn-principal" id="btn-guardar" type="submit">Guardar usuario</button><button class="btn-secundario" id="btn-cancelar" type="button" hidden>Cancelar edición</button></div>
+        </form>
+        <p class="nota-formulario">El correo se crea con la cédula (cedula@uleam.com). El administrador no pertenece a ninguna facultad; el estudiante y el coordinador eligen también carrera; solo el estudiante tiene nivel.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="thot-comun.js"></script>
+<script>
+(async () => {
+  let ses; try { ses = await THOT.iniciar("usuarios"); } catch (e) { return; }
+  const gest = THOT.puede("usuarios", "gestionar");
+  const esAdmin = ses.rol === "Administrador";
+  const $ = id => document.getElementById(id);
+  const form = $("form-usuario"), lista = $("lista-usuarios"), facSelect = $("facultad"), carSelect = $("carrera");
+  let cedulaEditando = null, usuarios = [], facultades = [], carreras = [];
+
+  // que datos pide cada rol: fac = facultad, car = carrera, niv = nivel
+  const REGLAS = {
+    Administrador: {}, DirectorFacultad: { fac: 1 }, Coordinador: { fac: 1, car: 1 },
+    Docente: { fac: 1 }, Estudiante: { fac: 1, car: 1, niv: 1 }
+  };
+  // solo un administrador puede crear o tocar administradores
+  if (!esAdmin) {
+    $("rol").querySelector('option[value="Administrador"]').remove();
+    $("filtro-rol").querySelector('option[value="Administrador"]').remove();
+  }
+
+  function aplicarRol() {
+    const r = REGLAS[$("rol").value] || {};
+    $("campo-facultad").hidden = !r.fac; $("campo-carrera").hidden = !r.car; $("campo-nivel").hidden = !r.niv;
+    facSelect.required = !!r.fac; carSelect.required = !!r.car; $("nivel").required = !!r.niv;
+    $("ayuda-rol").textContent = $("rol").value === "Administrador"
+      ? "El administrador no pertenece a ninguna facultad ni carrera." : "Según el rol se piden más datos.";
+  }
+  $("rol").addEventListener("change", aplicarRol);
+
+  async function cargar() {
+    try {
+      [usuarios, facultades, carreras] = await Promise.all(
+        [THOT.get("/api/usuarios"), THOT.get("/api/facultades"), THOT.get("/api/carreras")]);
+    } catch (e) { THOT.error(e); }
+    cargarFacultades(facSelect.value); cargarCarreras(facSelect.value, carSelect.value);
+    THOT.llenarSelect($("filtro-facultad"), facultades, f => f.codigo, f => f.codigo + " · " + f.nombre,
+      "Todas las facultades", $("filtro-facultad").value);
+    cargarCarrerasFiltro();
+    render();
+  }
+  function cargarFacultades(sel = "") {
+    THOT.llenarSelect(facSelect, facultades, f => f.codigo, f => f.nombre, "Seleccione una facultad", sel);
+  }
+  function cargarCarreras(facCodigo, sel = "") {
+    const filas = carreras.filter(c => c.facultadCodigo === facCodigo);
+    THOT.llenarSelect(carSelect, filas, c => c.codigo, c => c.nombre, "Seleccione una carrera", sel);
+    carSelect.disabled = !facCodigo || filas.length === 0;
+    if (!facCodigo) carSelect.options[0].textContent = "Primero seleccione una facultad";
+    else if (!filas.length) carSelect.options[0].textContent = "No hay carreras para esta facultad";
+  }
+  facSelect.addEventListener("change", () => cargarCarreras(facSelect.value));
+  $("cedula").addEventListener("input", () => {
+    const c = $("cedula").value.trim();
+    $("correo").value = c ? c + "@uleam.com" : "";
+  });
+
+  /* ---------- filtros de la lista ---------- */
+  function cargarCarrerasFiltro() {
+    const fac = $("filtro-facultad").value;
+    const filas = carreras.filter(c => c.facultadCodigo === fac);
+    THOT.llenarSelect($("filtro-carrera"), filas, c => c.codigo, c => c.nombre, "Todas las carreras", $("filtro-carrera").value);
+    $("filtro-carrera").disabled = !fac || filas.length === 0;
+  }
+  $("filtro-facultad").addEventListener("change", () => { $("filtro-carrera").value = ""; cargarCarrerasFiltro(); render(); });
+  ["buscar", "filtro-rol", "filtro-carrera"].forEach(id => $(id).addEventListener("input", render));
+
+  function detalle(u) {
+    const p = [u.cedula, u.rolNombre];
+    if (u.facultadCodigo) p.push(u.facultadCodigo);
+    if (u.carreraNombre) p.push(u.carreraNombre);
+    if (u.nivel) p.push(u.nivel + " nivel");
+    if (u.rol === "Administrador") p.push("Sin facultad ni carrera");
+    p.push(u.correo);
+    return p.join(" · ");
+  }
+  function render() {
+    const q = $("buscar").value.trim().toLowerCase(), rol = $("filtro-rol").value,
+          fac = $("filtro-facultad").value, car = $("filtro-carrera").value;
+    const visibles = usuarios.filter(u =>
+      (!q || u.nombre.toLowerCase().includes(q) || u.cedula.includes(q)) &&
+      (!rol || u.rol === rol) && (!fac || u.facultadCodigo === fac) && (!car || u.carreraCodigo === car));
+    lista.innerHTML = "";
+    visibles.forEach(u => {
+      const puedeTocar = gest && (esAdmin || u.rol !== "Administrador");
+      const li = THOT.fila("registro", "registro-info", u.nombre, detalle(u), puedeTocar);
+      li.dataset.cedula = u.cedula;
+      lista.append(li);
+    });
+    const filtrado = visibles.length !== usuarios.length;
+    $("texto-contador").textContent = filtrado ? "Usuarios que coinciden (de " + usuarios.length + ")" : "Usuarios disponibles";
+    $("contador").textContent = visibles.length + (visibles.length === 1 ? " usuario" : " usuarios");
+    $("lista-vacia").hidden = visibles.length > 0;
+    $("lista-vacia").querySelector("strong").textContent = filtrado ? "Ningún usuario coincide con el filtro" : "No hay usuarios registrados";
+    $("lista-vacia").querySelector("small").textContent = filtrado ? "Cambia o quita los filtros." : "Utiliza el botón + para agregar un usuario.";
+  }
+  function resetForm() {
+    form.reset(); cedulaEditando = null; cargarFacultades(); cargarCarreras(""); aplicarRol();
+    $("correo").value = "";
+    $("contrasena").required = true;
+    $("contrasena").placeholder = "Mínimo 6 caracteres";
+    $("titulo-formulario").textContent = "Agregar usuario";
+    $("descripcion-formulario").textContent = "Completa la información del usuario.";
+    $("btn-guardar").textContent = "Guardar usuario"; $("btn-cancelar").hidden = true;
+  }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const r = REGLAS[$("rol").value] || {};
+    const cuerpo = {
+      nombre: $("nombre").value.trim(), cedula: $("cedula").value.trim(), rol: $("rol").value,
+      facultadCodigo: r.fac ? facSelect.value : "", carreraCodigo: r.car ? carSelect.value : "",
+      nivel: r.niv ? $("nivel").value : "", contrasena: $("contrasena").value
+    };
+    try {
+      if (cedulaEditando) await THOT.put("/api/usuarios/" + encodeURIComponent(cedulaEditando), cuerpo);
+      else await THOT.post("/api/usuarios", cuerpo);
+    } catch (err) { THOT.error(err); return; }
+    resetForm(); cargar();
+  });
+  lista.addEventListener("click", async e => {
+    const item = e.target.closest(".registro"); if (!item) return;
+    const cedula = item.dataset.cedula, u = usuarios.find(x => x.cedula === cedula);
+    if (e.target.classList.contains("btn-editar")) {
+      cedulaEditando = cedula;
+      $("nombre").value = u.nombre; $("cedula").value = u.cedula; $("correo").value = u.correo;
+      $("rol").value = u.rol; aplicarRol();
+      cargarFacultades(u.facultadCodigo || ""); cargarCarreras(u.facultadCodigo || "", u.carreraCodigo || "");
+      $("nivel").value = u.nivel || "";
+      $("contrasena").value = ""; $("contrasena").required = false;
+      $("contrasena").placeholder = "Dejar en blanco para conservar la actual";
+      $("titulo-formulario").textContent = "Editar usuario";
+      $("descripcion-formulario").textContent = "Modifica los datos del usuario seleccionado.";
+      $("btn-guardar").textContent = "Guardar cambios"; $("btn-cancelar").hidden = false;
+      $("nombre").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    if (e.target.classList.contains("btn-eliminar") && confirm("¿Eliminar el usuario " + u.nombre + "?")) {
+      try { await THOT.del("/api/usuarios/" + encodeURIComponent(cedula)); } catch (err) { THOT.error(err); return; }
+      if (cedulaEditando === cedula) resetForm();
+      cargar();
+    }
+  });
+  $("btn-nuevo").addEventListener("click", () => { resetForm(); $("nombre").focus(); });
+  $("btn-cancelar").addEventListener("click", resetForm);
+  aplicarRol();
+  cargar();
+})();
+</script>
+</body></html>

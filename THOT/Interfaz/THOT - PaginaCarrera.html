@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THOT | Carreras</title>
+  <link rel="stylesheet" href="../Estilo/THOT - PaginaCarrera.css"><link rel="stylesheet" href="../Estilo/THOT - Comun.css">
+</head>
+<body>
+
+<header class="encabezado">
+  <div class="marca-uleam">
+    <img src="../Imagenes/logo_uleam_dorado.png" alt="Logo ULEAM">
+    <span>ULEAM</span>
+  </div>
+  <div class="marca-thot">
+    <span>THOT</span>
+    <img src="../Imagenes/logo_thot.png" alt="Logo THOT">
+  </div>
+</header>
+
+<div class="contenedor">
+
+<aside class="barra-lateral">
+  <div class="usuario"><div class="avatar">U</div><div><strong>Usuario</strong><small>Rol</small></div></div>
+  <nav class="navegacion">
+<a data-modulo="horarios" href="THOT - PaginaHorario.html"><span>▦</span>Horarios</a>
+<a data-modulo="materias" href="THOT - PaginaMateria.html"><span>▤</span>Materias</a>
+<a data-modulo="usuarios" href="THOT - PaginaUsuario.html"><span>♙</span>Usuarios</a>
+<a data-modulo="carreras" href="THOT - PaginaCarrera.html" class="activo"><span>▣</span>Carreras</a>
+<a data-modulo="facultades" href="THOT - PaginaFacultad.html"><span>▥</span>Facultades</a>
+<a data-modulo="espacios" href="THOT - PaginaEspacio.html"><span>⌂</span>Espacios</a>
+<a data-modulo="asignadas" href="THOT - PaginaAsignadas.html"><span>☷</span>Ver materias<br>asignadas</a>
+<a href="#" id="cerrar-sesion"><span>⎋</span>Cerrar sesión</a>
+</nav>
+</aside>
+
+  <main class="contenido">
+    <div class="titulo-pagina">
+      <span class="linea-dorada"></span>
+      <div><h1>Gestión de carreras</h1><p>Administra las carreras y asígnalas a una facultad</p></div>
+    </div>
+
+    <div class="columnas">
+      <section class="panel listado-panel">
+        <div class="cabecera-listado">
+          <div><label>REGISTROS ACADÉMICOS</label><h2>Lista de carreras</h2>
+          <p>Carreras registradas en el sistema</p></div>
+          <button class="btn-agregar solo-gestion" id="btn-nueva" type="button" title="Agregar carrera">+</button>
+        </div>
+        <div class="resumen-listado"><span>Carreras disponibles</span><strong id="contador">0 carreras</strong></div>
+        <ul class="lista-registros" id="lista-carreras"></ul>
+        <div class="lista-vacia" id="lista-vacia">
+          <strong>No hay carreras registradas</strong>
+          <small>Utiliza el botón + para agregar una carrera.</small>
+        </div>
+      </section>
+
+      <section class="panel formulario-panel solo-gestion">
+        <div class="cabecera">
+          <div><label>GESTIÓN ACADÉMICA</label><h2 id="titulo-formulario">Agregar carrera</h2>
+          <p id="descripcion-formulario">Completa la información de la carrera.</p></div>
+          <div class="icono-panel">✎</div>
+        </div>
+        <form id="form-carrera">
+          <div class="campo"><label for="nombre">Nombre de la carrera</label>
+            <input id="nombre" type="text" placeholder="Ej. Ingeniería en Software" required></div>
+          <div class="campo"><label for="facultad">Facultad a la que pertenece</label>
+            <select id="facultad" required><option value="">Seleccione una facultad</option></select>
+            <small class="ayuda-select" id="ayuda-facultad">Las facultades registradas aparecerán en esta lista.</small>
+          </div>
+          <div class="campo"><label for="codigo">Código de la carrera</label>
+            <input id="codigo" type="text" placeholder="Ej. FCVT-01" required maxlength="12">
+            <small class="ayuda-select" id="ayuda-codigo">Primero elige la facultad: el código lleva su sigla y un número (FACULTAD-NN).</small>
+          </div>
+          <div class="campo"><label for="edificio">Edificio de la carrera</label>
+            <input id="edificio" type="text" placeholder="Ej. B16" required maxlength="3" list="lista-edificios" pattern="[Bb][0-9]{2}" title="B seguido de 2 dígitos, por ejemplo B16">
+            <datalist id="lista-edificios"><option value="B01"><option value="B03"><option value="B04"><option value="B05"><option value="B07"><option value="B08"><option value="B09"><option value="B10"><option value="B11"><option value="B12"><option value="B13"><option value="B15"><option value="B16"><option value="B18"><option value="B19"><option value="B20"><option value="B21"><option value="B22"><option value="B23"><option value="B24"><option value="B25"></datalist>
+            <small class="ayuda-select">Las clases de la carrera se programan en las aulas de este edificio.</small>
+          </div>
+          <div class="acciones-formulario">
+            <button class="btn-principal" id="btn-guardar" type="submit">Guardar carrera</button>
+            <button class="btn-secundario" id="btn-cancelar" type="button" hidden>Cancelar edición</button>
+          </div>
+        </form>
+        <p class="nota-formulario">Selecciona una facultad previamente registrada en THOT.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+
+<script src="thot-comun.js"></script>
+<script>
+(async () => {
+  try { await THOT.iniciar("carreras"); } catch (e) { return; }
+  const gest = THOT.puede("carreras", "gestionar");
+  const $ = id => document.getElementById(id);
+  const form = $("form-carrera"), lista = $("lista-carreras"), selector = $("facultad");
+  let codigoEditando = null, carreras = [], facultades = [];
+
+  async function cargar() {
+    try {
+      [facultades, carreras] = await Promise.all([THOT.get("/api/facultades"), THOT.get("/api/carreras")]);
+    } catch (e) { THOT.error(e); }
+    cargarFacultades(selector.value); actualizarLista();
+    if (codigoEditando === null) sugerirCodigo();
+  }
+  function cargarFacultades(sel = "") {
+    THOT.llenarSelect(selector, facultades, f => f.codigo, f => f.nombre, "Seleccione una facultad", sel);
+    $("ayuda-facultad").textContent = facultades.length
+      ? "Selecciona la facultad donde estará registrada esta carrera."
+      : "Todavía no hay facultades. Registra una en la página Facultades.";
+  }
+  function actualizarLista() {
+    lista.innerHTML = "";
+    carreras.forEach(c => {
+      const li = THOT.fila("registro", "registro-info", c.nombre, c.codigo + " · " + c.facultadNombre, gest);
+      const ed = document.createElement("span"); ed.className = "insignia-edificio";
+      ed.textContent = c.edificio || "—"; ed.title = c.edificio ? "Edificio " + c.edificio : "Sin edificio asignado";
+      const info = li.querySelector(".registro-info"); info.replaceChild(ed, info.querySelector(".punto"));
+      li.dataset.codigo = c.codigo;
+      lista.append(li);
+    });
+    $("contador").textContent = carreras.length + (carreras.length === 1 ? " carrera" : " carreras");
+    $("lista-vacia").hidden = carreras.length > 0;
+  }
+  /* Siguiente codigo libre de la facultad: FCVT-01, FCVT-02... */
+  let sugerido = "";
+  function sugerirCodigo() {
+    const fac = selector.value;
+    if (!fac) { sugerido = ""; $("ayuda-codigo").textContent = "Primero elige la facultad: el código lleva su sigla y un número (FACULTAD-NN)."; return; }
+    const usados = carreras.filter(c => c.facultadCodigo === fac).map(c => Number((c.codigo.split("-")[1] || "0")) || 0);
+    const sig = String(Math.max(0, ...usados) + 1).padStart(2, "0");
+    const nuevo = fac + "-" + sig;
+    if (!$("codigo").value.trim() || $("codigo").value === sugerido) $("codigo").value = nuevo;
+    sugerido = nuevo;
+    $("ayuda-codigo").textContent = "Formato " + fac + "-NN. Se sugiere " + nuevo + "; puedes cambiar el número.";
+  }
+  selector.addEventListener("change", () => { if (codigoEditando === null) sugerirCodigo(); else $("ayuda-codigo").textContent = "Formato " + selector.value + "-NN."; });
+  function limpiarFormulario() {
+    form.reset(); codigoEditando = null; sugerido = ""; cargarFacultades(); sugerirCodigo();
+    $("titulo-formulario").textContent = "Agregar carrera";
+    $("descripcion-formulario").textContent = "Completa la información de la carrera.";
+    $("btn-guardar").textContent = "Guardar carrera";
+    $("btn-cancelar").hidden = true;
+  }
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!selector.value) { alert("Primero registra una facultad y selecciónala."); return; }
+    const cuerpo = { nombre: $("nombre").value.trim(), codigo: $("codigo").value.trim().toUpperCase(),
+                     edificio: $("edificio").value.trim().toUpperCase(), facultadCodigo: selector.value };
+    try {
+      if (codigoEditando !== null) await THOT.put("/api/carreras/" + encodeURIComponent(codigoEditando), cuerpo);
+      else await THOT.post("/api/carreras", cuerpo);
+    } catch (err) { THOT.error(err); return; }
+    limpiarFormulario(); cargar();
+  });
+  lista.addEventListener("click", async e => {
+    const item = e.target.closest(".registro"); if (!item) return;
+    const codigo = item.dataset.codigo, c = carreras.find(x => x.codigo === codigo);
+    if (e.target.classList.contains("btn-editar")) {
+      codigoEditando = codigo;
+      $("nombre").value = c.nombre; $("codigo").value = c.codigo; $("edificio").value = c.edificio || "";
+      cargarFacultades(c.facultadCodigo); sugerido = "";
+      $("titulo-formulario").textContent = "Editar carrera";
+      $("descripcion-formulario").textContent = "Modifica los datos de la carrera seleccionada.";
+      $("btn-guardar").textContent = "Guardar cambios";
+      $("btn-cancelar").hidden = false;
+    }
+    if (e.target.classList.contains("btn-eliminar") && confirm("¿Eliminar la carrera " + c.nombre + "?")) {
+      try { await THOT.del("/api/carreras/" + encodeURIComponent(codigo)); } catch (err) { THOT.error(err); return; }
+      if (codigoEditando === codigo) limpiarFormulario();
+      cargar();
+    }
+  });
+  $("btn-nueva").addEventListener("click", () => { limpiarFormulario(); $("nombre").focus(); });
+  $("btn-cancelar").addEventListener("click", limpiarFormulario);
+  cargar();
+})();
+</script>
+</body>
+</html>
