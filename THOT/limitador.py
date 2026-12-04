@@ -1,6 +1,5 @@
 import time
 
-
 class LimitadorIntentos:
     def __init__(self, maximo_fallos=5, segundos_bloqueo=30, reloj=time.time):
         self._maximo = maximo_fallos
